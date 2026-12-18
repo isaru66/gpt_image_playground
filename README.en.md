@@ -389,6 +389,17 @@ Output is written to `dist/` and can be hosted on any static file server (such a
 
 ---
 
+### Local Microsoft Foundry with Entra ID
+
+Sign in with `az login` using an account with access to the image deployment. Set these values in `.env.development.local`:
+
+```dotenv
+AZURE_FOUNDRY_ENDPOINT=https://<resource>.services.ai.azure.com/openai/v1
+AZURE_FOUNDRY_DEPLOYMENT=<deployment-name>
+```
+
+Run `npm run dev` and open the printed `127.0.0.1` URL. Select **Azure Foundry (Entra ID)** and keep API proxy enabled. Leave `azure-cli` in the API key field: the local server replaces it with an Entra token for image generation, editing and model listing. This overrides the web development preset and proxy only. Do not share or tunnel the server.
+
 <a id="env-vars"></a>
 ## ⚙️ Environment Variables
 

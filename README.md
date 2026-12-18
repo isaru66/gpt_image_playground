@@ -389,6 +389,17 @@ npm run build
 
 ---
 
+### 本地使用 Entra ID 连接 Microsoft Foundry
+
+使用有权访问图像部署的账号执行 `az login`，在 `.env.development.local` 中填写：
+
+```dotenv
+AZURE_FOUNDRY_ENDPOINT=https://<resource>.services.ai.azure.com/openai/v1
+AZURE_FOUNDRY_DEPLOYMENT=<部署名称>
+```
+
+运行 `npm run dev`，打开终端显示的 `127.0.0.1` 地址。选择「Azure Foundry (Entra ID)」，保持 API 代理开启，API 密钥保留 `azure-cli` 占位符。本地服务器在生成、编辑图片及获取模型列表时将其替换为 Entra 令牌。此配置仅覆盖网页版开发服务器的预置配置和代理。请勿共享服务器或通过隧道转发端口。
+
 <a id="env-vars"></a>
 ## ⚙️ 环境变量
 
